@@ -1,0 +1,12 @@
+# Gradle build output and caches
+mod stuff/mod/build/
+mod stuff/mod/.gradle/
+mod stuff/mod/.idea/
+mod stuff/mod/run/
+
+# Node dependencies (recipients run npm install themselves)
+mod stuff/server/node_modules/
+
+# OS junk
+.DS_Store
+Thumbs.db

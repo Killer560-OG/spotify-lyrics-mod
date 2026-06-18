@@ -1,0 +1,34 @@
+{
+	"schemaVersion": 1,
+	"id": "spotify-lyrics",
+	"version": "${version}",
+	"name": "Spotify Lyrics",
+	"description": "Displays Spotify lyrics in Hypixel party chat in real time via a local companion server.",
+	"authors": [
+		"Hunter"
+	],
+	"contact": {},
+	"license": "CC0-1.0",
+	"icon": "assets/spotify-lyrics/icon.png",
+	"environment": "client",
+	"entrypoints": {
+		"client": [
+			"com.spotifylyrics.SpotifyLyrics"
+		],
+		"modmenu": [
+			"com.spotifylyrics.SpotifyModMenuIntegration"
+		]
+	},
+	"mixins": [
+		"spotify-lyrics.mixins.json"
+	],
+	"depends": {
+		"fabricloader": ">=0.19.3",
+		"minecraft": "~1.21.11",
+		"java": ">=21",
+		"fabric-api": "*"
+	},
+	"suggests": {
+		"modmenu": "*"
+	}
+}

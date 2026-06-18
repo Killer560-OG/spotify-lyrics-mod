@@ -1,0 +1,172 @@
+SPOTIFY LYRICS MOD — SETUP GUIDE
+=================================
+Displays your currently-playing Spotify song's timed lyrics in Minecraft
+party chat (or any other chat channel) in real time.
+
+
+═══════════════════════════════════════════════════════
+ PREREQUISITES — install these first
+═══════════════════════════════════════════════════════
+
+1. NODE.JS
+   The companion server that reads your Spotify track is a small
+   Node.js program. Download and install it from:
+       https://nodejs.org  (use the LTS version)
+
+2. MINECRAFT WITH FABRIC
+   You need a Fabric-compatible Minecraft 1.21.11 setup.
+   Two options:
+
+   Option A — Default Minecraft Launcher + Fabric installer
+     a) Install the default Minecraft launcher from minecraft.net if
+        you haven't already.
+     b) Download the Fabric installer from:
+            https://fabricmc.net/use/installer
+     c) Run the installer, select Minecraft 1.21.11, click Install.
+     d) In the Minecraft launcher, select the new Fabric 1.21.11 profile.
+
+   Option B — Modrinth App (simpler, all-in-one)
+     Download from: https://modrinth.com/app
+     Create a Fabric 1.21.11 instance from inside the app.
+
+3. FABRIC API
+   Download the Fabric API mod and drop it into your mods folder.
+   Get it from Modrinth:
+       https://modrinth.com/mod/fabric-api
+   (Pick the version that matches Minecraft 1.21.11.)
+
+
+═══════════════════════════════════════════════════════
+ INSTALL THE MOD
+═══════════════════════════════════════════════════════
+
+Drop  spotify-lyrics-1.0.0.jar  into your Minecraft mods folder:
+
+  Default launcher:  %APPDATA%\.minecraft\mods\
+                     (paste that into File Explorer's address bar)
+  Modrinth:          Open the instance -> Mods folder button
+
+Optional: also install Mod Menu (from Modrinth) so the mod appears
+in the in-game mod list with a "Configure" button.
+
+
+═══════════════════════════════════════════════════════
+ FIRST-TIME SERVER SETUP  (one-time only)
+═══════════════════════════════════════════════════════
+
+The server's dependencies are included in  mod stuff\server\
+so you normally don't need to do anything extra. If node_modules
+is ever missing, open a command prompt in  mod stuff\server\  and run:
+
+    npm install
+
+You only need to do this once.
+
+
+═══════════════════════════════════════════════════════
+ CONNECT LAST.FM
+═══════════════════════════════════════════════════════
+
+The mod reads your currently-playing Spotify track via Last.fm, which
+acts as a bridge. You need a free Last.fm account and a free API key.
+
+Step 1 — Create a Last.fm account (if you don't have one):
+    https://www.last.fm/join
+
+Step 2 — Connect Spotify to Last.fm so it knows what you're playing:
+    a) Go to:  https://www.last.fm/settings/applications
+    b) Find "Spotify" in the list and click Connect.
+    c) Approve the connection. Last.fm will now see your Spotify plays.
+
+Step 3 — Get a free Last.fm API key:
+    a) Go to:  https://www.last.fm/api/account/create
+    b) Fill in any app name (e.g. "My Lyrics Mod") and submit.
+    c) Copy the API key shown on the next page.
+
+Step 4 — Enter your credentials in Minecraft:
+    a) Launch Minecraft with the mod installed.
+    b) Type:  /spotify
+    c) Click "Last.fm Setup ->".
+    d) Paste your API key in the top field.
+    e) Type your Last.fm username in the bottom field.
+    f) Click "Save Credentials".
+    (Settings are saved to .minecraft\config\spotify-lyrics-lastfm.json
+     and the companion server reads from there automatically.)
+
+
+═══════════════════════════════════════════════════════
+ EVERY TIME YOU PLAY
+═══════════════════════════════════════════════════════
+
+1. Double-click  start.bat  to launch the lyrics server.
+   A window titled "Spotify Lyrics Server" opens — keep it running.
+
+2. Make sure a song is playing in Spotify.
+
+3. Launch Minecraft and join a server.
+
+4. If your Chat Destination is "Party Chat" (the default), join a
+   Hypixel party — lyrics are only sent while you're in a party.
+   For All Chat or Guild Chat, no party is needed.
+
+5. Lyrics will appear automatically in the selected chat channel.
+
+
+═══════════════════════════════════════════════════════
+ IN-GAME SETTINGS  —  type /spotify
+═══════════════════════════════════════════════════════
+
+  Mod Enabled: ON / OFF
+    Turns the whole mod on or off.
+
+  Chat Destination:  (click to cycle)
+    Party Chat   — /pc  (requires being in a Hypixel party)
+    All Chat     — /ac
+    Guild Chat   — /gc
+    Co-op/Plain  — plain chat message, no prefix
+
+  Lyrics Mode:
+    Full Lyrics      — every lyric line plus song announcements
+    Song Title Only  — only "And that was..." announcements
+
+  Profanity Filter:  (click to cycle)
+    Block All Profanity — censors swear words AND slurs
+    Block Minimal       — censors slurs and hate speech only;
+                          everyday words pass through
+    Block None          — no censoring at all
+
+  Lyric Offset:  (slider, 0.0s to 15.0s)
+    Adjusts lyric timing to compensate for the delay between Spotify
+    starting a song and Last.fm reporting it. Drag left for earlier
+    lyrics, right for later. Default is 5.0s — tune to your taste.
+
+  Last.fm Setup ->
+    Enter or update your Last.fm API key and username.
+    Click Save Credentials when done.
+
+  Done — closes the settings screen.
+
+All settings (except Last.fm credentials and Lyric Offset) reset to
+defaults when Minecraft restarts — there is no persistent config for them.
+
+
+═══════════════════════════════════════════════════════
+ TROUBLESHOOTING
+═══════════════════════════════════════════════════════
+
+  "Could not connect to companion server" in chat
+    -> start.bat is not running. Double-click it.
+
+  Server starts but no lyrics appear
+    -> Make sure Spotify is connected to Last.fm (Step 2 above).
+    -> Make sure a song is actually playing (not paused).
+    -> If using Party Chat, make sure you're in a party.
+
+  /spotify command doesn't open a screen
+    -> Make sure the mod jar is in your mods folder.
+    -> Make sure Fabric API is also installed.
+
+  Lyrics are delayed or wrong
+    -> Use the Lyric Offset slider in /spotify to fine-tune timing.
+    -> The server polls Last.fm every 2 seconds, so expect a small
+       delay when songs change.
