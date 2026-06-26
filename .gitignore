@@ -1,12 +1,29 @@
-# Gradle build output and caches
+# ── Build outputs & Gradle caches ──────────────────────────────────────────
+versions/1.21.11/build/
+versions/1.21.11/.gradle/
+versions/1.21.11/.idea/
+versions/1.21.11/run/
+
+versions/26.2/build/
+versions/26.2/.gradle/
+versions/26.2/.idea/
+versions/26.2/run/
+
+# ── Server dependencies ─────────────────────────────────────────────────────
+server/node_modules/
+
+# ── Local jar staging (upload jars to GitHub Releases manually) ─────────────
+jars/
+
+# ── Old layout (kept while mod stuff\ folders are still present locally) ────
 mod stuff/mod/build/
 mod stuff/mod/.gradle/
 mod stuff/mod/.idea/
 mod stuff/mod/run/
-
-# Node dependencies (recipients run npm install themselves)
+mod stuff/mod-backup-pre-26.2/build/
+mod stuff/mod-backup-pre-26.2/.gradle/
 mod stuff/server/node_modules/
 
-# OS junk
+# ── OS junk ────────────────────────────────────────────────────────────────
 .DS_Store
 Thumbs.db
